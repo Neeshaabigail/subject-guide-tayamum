@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subject Guide: Tayamum dalam Perspektif Fikih Islam dan Hadis</title>
+  <style>
+    :root {
+      --bg-page: #fdf8fa;
+      --bg-surface: #ffffff;
+      --bg-soft: #fceef3;
+      --bg-accent: #f8dce6;
+      --primary: #b85c7c;
+      --primary-dark: #93425f;
+      --text-main: #2d2428;
+      --text-muted: #6b5b62;
+      --border: #edd5de;
+      --shadow: 0 4px 16px rgba(184, 92, 124, 0.08);
+      --radius: 12px;
+      --font-main: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: linear-gradient(135deg, #b85c7c 0%, #d4829e 100%);
+      color: #ffffff;
+      padding: 2rem 1.25rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(147, 66, 95, 0.15);
+    }
+
+    header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+    }
+
+    header h1 {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 700;
+      max-width: 900px;
+      margin: 0 auto 0.5rem;
+      line-height: 1.3;
+    }
+
+    header p {
+      max-width: 780px;
+      margin: 0 auto;
+      font-size: 0.98rem;
+      opacity: 0.95;
+    }
+
+    nav {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.25rem;
+      padding: 0.6rem 1rem;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      background: var(--bg-soft);
+      color: var(--primary-dark);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1120px;
+      margin: 2rem auto;
+      padding: 0 1.25rem 3rem;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      margin-bottom: 1.5rem;
+      border-left: 5px solid var(--primary);
+      padding-left: 1rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      color: var(--primary-dark);
+      margin-bottom: 0.65rem;
+      font-size: 1.15rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .meta-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      margin-top: 1rem;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .meta-item strong {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--primary-dark);
+    }
+
+    .meta-item span {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--bg-soft);
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin: 0.2rem 0.25rem 0.2rem 0;
+    }
+
+    /* Search & Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      background: var(--bg-surface);
+      padding: 1rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .filter-bar input,
+    .filter-bar select {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.65rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      color: var(--text-main);
+      background: #fff;
+    }
+
+    .filter-bar input:focus,
+    .filter-bar select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(184, 92, 124, 0.14);
+    }
+
+    .result-count {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    /* Kitab Card */
+    .kitab-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.4rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .kitab-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(184, 92, 124, 0.12);
+    }
+
+    .kitab-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .kitab-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    .kitab-meta {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      background: var(--bg-page);
+      padding: 0.6rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid #f2e2e8;
+    }
+
+    .kitab-meta div {
+      margin-bottom: 0.2rem;
+    }
+
+    .kitab-meta div:last-child {
+      margin-bottom: 0;
+    }
+
+    .kitab-desc {
+      font-size: 0.91rem;
+      color: var(--text-main);
+      margin-top: 0.25rem;
+      text-align: justify;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+      font-size: 0.91rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.7rem 0.85rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    /* Interview QA */
+    .qa-item {
+      border-bottom: 1px dashed var(--border);
+      padding: 0.75rem 0;
+    }
+
+    .qa-item:last-child {
+      border-bottom: none;
+    }
+
+    .qa-q {
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 0.2rem;
+    }
+
+    /* Photo Placeholder Grid */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .photo-slot {
+      border: 2px dashed #dfb7c6;
+      background: var(--bg-page);
+      border-radius: 10px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .photo-slot .icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+
+    /* Steps List */
+    .steps {
+      list-style: none;
+      counter-reset: step-counter;
+    }
+
+    .steps li {
+      counter-increment: step-counter;
+      position: relative;
+      padding-left: 2.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .steps li::before {
+      content: counter(step-counter);
+      position: absolute;
+      left: 0;
+      top: 0.1rem;
+      width: 1.9rem;
+      height: 1.9rem;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .callout {
+      background: #fff4f7;
+      border-left: 4px solid var(--primary);
+      padding: 0.9rem 1.1rem;
+      border-radius: 0 8px 8px 0;
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    code {
+      background: var(--bg-soft);
+      color: var(--primary-dark);
+      padding: 0.12rem 0.4rem;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem 2.5rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border);
+      background: var(--bg-surface);
+    }
+
+    @media (max-width: 640px) {
+      header { padding: 1.5rem 1rem; }
+      .card { padding: 1.15rem; }
+      .nav-btn { font-size: 0.83rem; padding: 0.42rem 0.7rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge">Mata Kuliah Layanan Rujukan Islam &bull; Ilmu Perpustakaan</div>
+    <h1>Tayamum dalam Perspektif Fikih Islam dan Hadis</h1>
+    <p>Peta Sumber Rujukan tentang Pengertian, Dasar Hukum, Syarat, Rukun, Tata Cara, dan Hal-hal yang Membatalkan Tayamum</p>
+  </header>
+
+  <nav aria-label="Navigasi Utama">
+    <div class="nav-container">
+      <button class="nav-btn active" data-target="beranda">Beranda</button>
+      <button class="nav-btn" data-target="pemustaka">Profil Pemustaka</button>
+      <button class="nav-btn" data-target="katalog">Katalog Kitab (12)</button>
+      <button class="nav-btn" data-target="rujukan">Sumber Rujukan</button>
+      <button class="nav-btn" data-target="digital">Perpustakaan Digital</button>
+      <button class="nav-btn" data-target="koleksi">Koleksi Khusus</button>
+      <button class="nav-btn" data-target="tips">Tips Penelusuran</button>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- 1. BERANDA -->
+    <section id="beranda" class="section active">
+      <div class="section-header">
+        <h2>Beranda Subject Guide</h2>
+        <p>Gambaran umum bidang kajian, sasaran pemustaka, dan informasi pembaruan panduan.</p>
+      </div>
+
+      <div class="card">
+        <h3>Tentang Bidang Kajian</h3>
+        <p>
+          <strong>Subject Guide Tayamum dalam Perspektif Fikih Islam dan Hadis</strong> ini dirancang sebagai peta navigasi informasi bagi pemustaka yang membutuhkan rujukan otoritatif mengenai ibadah <em>thaharah</em> (bersuci) dengan debu atau tanah yang suci. Cakupan bahasan meliputi <strong>pengertian tayamum</strong> (etimologis dan terminologis), <strong>dasar hukum</strong> dari Al-Qur'an dan Hadis Nabi Muhammad SAW, <strong>syarat-syarat tayamum</strong>, <strong>rukun dan fardu tayamum</strong>, <strong>tata cara pelaksanaan</strong> berdasarkan sunnah, perbedaan pendapat lintas mazhab (fikih muqaran), serta <strong>hal-hal yang membatalkan tayamum</strong>.
+        </p>
+        <div style="margin-top: 0.75rem;">
+          <span class="tag">Fikih Thaharah</span>
+          <span class="tag">Hadis Ahkam</span>
+          <span class="tag">Syarat &amp; Rukun</span>
+          <span class="tag">Tata Cara</span>
+          <span class="tag">Pembatal Tayamum</span>
+        </div>
+
+        <div class="meta-box">
+          <div class="meta-grid">
+            <div class="meta-item">
+              <strong>Sasaran Pemustaka</strong>
+              <span>Mahasiswa penyusun paper, skripsi, atau tesis kajian Fikih &amp; Hadis</span>
+            </div>
+            <div class="meta-item">
+              <strong>Tanggal Terakhir Diperbarui</strong>
+              <span>31 Desember 2026</span>
+            </div>
+            <div class="meta-item">
+              <strong>Penyusun</strong>
+              <span>Neesha &mdash; Ilmu Perpustakaan, UIN Syarif Hidayatullah Jakarta</span>
+            </div>
+            <div class="meta-item">
+              <strong>Jumlah Kitab Utama</strong>
+              <span>12 Kitab Fikih &amp; Hadis Klasik-Kontemporer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Pengertian &amp; Dasar Hukum</h3>
+          <p>Menelusuri makna <em>at-tayammum</em> (menuju/bermaksud) serta dalil QS. An-Nisa': 43, QS. Al-Ma'idah: 6, dan hadis-hadis sahih tentang rukhsah bersuci tanpa air.</p>
+        </div>
+        <div class="card">
+          <h3>Syarat, Rukun &amp; Tata Cara</h3>
+          <p>Membandingkan ketentuan jumlah tepukan, batas usapan wajah dan tangan (hingga pergelangan atau siku), serta keutamaan tartib menurut mazhab Syafi'i, Hanafi, Maliki, dan Hanbali.</p>
+        </div>
+        <div class="card">
+          <h3>Hal yang Membatalkan</h3>
+          <p>Mengidentifikasi faktor pembatal tayamum seperti ditemukannya air sebelum salat, berakhirnya uzur sakit, atau terjadinya hadas kecil maupun besar setelah tayamum.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PROFIL PEMUSTAKA -->
+    <section id="pemustaka" class="section">
+      <div class="section-header">
+        <h2>Profil Pemustaka &amp; Hasil Wawancara</h2>
+        <p>Identifikasi kebutuhan informasi nyata sebelum penyusunan subject guide.</p>
+      </div>
+
+      <div class="card">
+        <h3>Identitas Pemustaka</h3>
+        <div class="meta-grid" style="margin-top: 0.5rem;">
+          <div class="meta-item">
+            <strong>Nama Pemustaka</strong>
+            <span>Salma Nur Azizah</span>
+          </div>
+          <div class="meta-item">
+            <strong>Program Studi / Semester</strong>
+            <span>Hukum Keluarga Islam (Ahwal Syakhshiyyah), Semester 6</span>
+          </div>
+          <div class="meta-item">
+            <strong>Kebutuhan Akademik</strong>
+            <span>Penyusunan Proposal Skripsi / Paper</span>
+          </div>
+          <div class="meta-item">
+            <strong>Topik Penelitian</strong>
+            <span>Studi Komparatif Syarat, Rukun, dan Pembatal Tayamum dalam Perspektif Hadis dan Empat Mazhab</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Ringkasan Wawancara Kebutuhan Informasi</h3>
+        <div class="qa-item">
+          <div class="qa-q">1. Apa saja yang sedang Anda cari untuk penelitian/paper tentang tayamum?</div>
+          <div>Saya membutuhkan referensi kitab fikih klasik dan kitab hadis syarah yang membahas dalil-dalil tayamum secara lengkap—mulai dari pengertian, sebab dibolehkannya tayamum, perbedaan tata cara mengusap tangan, hingga rincian hal yang membatalkan tayamum ketika air ditemukan saat sedang atau sebelum salat.</div>
+        </div>
+        <div class="qa-item">
+          <div class="qa-q">2. Apa kesulitan terbesar Anda saat menelusuri sumber rujukan?</div>
+          <div>Pertama, saya sering bingung membedakan mana hadis tayamum yang sahih dan yang daif ketika hanya mencari lewat blog internet. Kedua, pencarian istilah dalam bahasa Arab di perpustakaan digital sering gagal karena perbedaan ejaan transliterasi (misalnya <em>tayamum</em> vs <em>tayammum</em> vs <em>التيمم</em>). Ketiga, sulit melacak langsung bab/kitab khusus dalam kitab-kitab syarah besar yang berjilid-jilid.</div>
+        </div>
+        <div class="qa-item">
+          <div class="qa-q">3. Format panduan seperti apa yang paling membantu Anda?</div>
+          <div>Panduan berbasis web yang memiliki daftar kitab terverifikasi lengkap dengan edisi, kolom pencarian cepat berdasarkan topik (syarat, rukun, hadis, pembatal), contoh kata kunci pencarian di Maktabah Syamilah dan Archive.org, serta rekomendasi kamus rujukan untuk mengecek biografi perawi atau ulama.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. KATALOG KITAB -->
+    <section id="katalog" class="section">
+      <div class="section-header">
+        <h2>Katalog 12 Kitab Fikih &amp; Hadis</h2>
+        <p>Daftar kitab rujukan utama dari kajian Fikih Islam dan Hadis beserta edisi dan penjelasan singkat (50–100 kata per kitab).</p>
+      </div>
+
+      <div class="filter-bar">
+        <input type="text" id="searchInput" placeholder="Cari judul kitab, pengarang, pensyarah, atau topik (misal: syarah, bukhari, maliki)..." />
+        <select id="categoryFilter">
+          <option value="all">Semua Kategori</option>
+          <option value="Fikih Klasik">Fikih Klasik</option>
+          <option value="Fikih Perbandingan">Fikih Perbandingan</option>
+          <option value="Hadis & Syarah">Hadis &amp; Syarah</option>
+          <option value="Fikih Kontemporer">Fikih Kontemporer</option>
+        </select>
+      </div>
+
+      <div class="result-count" id="resultCount">Menampilkan 12 dari 12 kitab</div>
+      <div class="grid-2" id="kitabGrid"></div>
+    </section>
+
+    <!-- 4. SUMBER RUJUKAN -->
+    <section id="rujukan" class="section">
+      <div class="section-header">
+        <h2>Sumber Rujukan Pendukung</h2>
+        <p>Kamus biografi ulama, ensiklopedia fikih, dan indeks tematik Al-Qur'an/Hadis beserta cara memakainya.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>1. Al-Mawsu'ah al-Fiqhiyyah al-Kuwaitiyyah</h3>
+          <p><span class="tag">Ensiklopedia Fikih</span> <span class="tag">Kementerian Wakaf Kuwait</span></p>
+          <p style="margin-top:0.5rem;">Ensiklopedia fikih berbahasa Arab yang disusun secara alfabetis dan memuat perbandingan pendapat empat mazhab besar.</p>
+          <div class="callout">
+            <strong>Cara Memakai:</strong> Buka jilid huruf <em>Ta'</em> dan cari entri <code>التيمم</code> (<em>at-Tayammum</em>). Anda akan langsung menemukan pembagian sub-topik terstruktur mulai dari definisi, hikmah, syarat, rukun, sunnah, hingga pembatal tayamum lengkap dengan catatan kaki kitab asal.
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>2. Siyar A'lam an-Nubala'</h3>
+          <p><span class="tag">Kamus Biografi</span> <span class="tag">Imam adz-Dzahabi</span></p>
+          <p style="margin-top:0.5rem;">Karya biografi monumental yang merekam profil para sahabat, tabi'in, perawi hadis, dan imam mazhab.</p>
+          <div class="callout">
+            <strong>Cara Memakai:</strong> Gunakan ketika ingin memverifikasi latar belakang keilmuan dan kredibilitas ulama atau perawi hadis tayamum (seperti Ammar bin Yasir r.a., Imam asy-Syafi'i, atau Ibnu Hajar). Telusuri berdasarkan indeks nama atau tingkatan (<em>thabaqat</em>).
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>3. Al-A'lam</h3>
+          <p><span class="tag">Kamus Biografi Ringkas</span> <span class="tag">Khairuddin az-Zirikli</span></p>
+          <p style="margin-top:0.5rem;">Kamus biografi tokoh-tokoh Arab dan Islam dari masa klasik hingga modern yang disusun alfabetis dengan tahun wafat Hijriah dan Masehi.</p>
+          <div class="callout">
+            <strong>Cara Memakai:</strong> Cocok untuk mencari biografi cepat pengarang kitab fikih maupun hadis (misalnya Wahbah az-Zuhaili atau asy-Syaukani) serta memastikan daftar karya utama mereka sebelum mengutip di daftar pustaka.
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>4. Al-Mu'jam al-Mufahras li Alfaz al-Qur'an al-Karim</h3>
+          <p><span class="tag">Indeks / Konkordansi</span> <span class="tag">Muhammad Fu'ad 'Abdul Baqi</span></p>
+          <p style="margin-top:0.5rem;">Indeks pencarian ayat Al-Qur'an berdasarkan akar kata bahasa Arab untuk melacak dasar hukum tayamum.</p>
+          <div class="callout">
+            <strong>Cara Memakai:</strong> Cari akar kata <code>يمم</code> (<em>y-m-m</em>) atau <code>صعد</code> (<em>sh-'-d</em>) untuk menemukan ayat <em>fatayammamu sha'idan thayyiban</em> di QS. An-Nisa': 43 dan QS. Al-Ma'idah: 6 secara cepat dan akurat.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PERPUSTAKAAN DIGITAL -->
+    <section id="digital" class="section">
+      <div class="section-header">
+        <h2>Database &amp; Perpustakaan Digital</h2>
+        <p>Platform digital utama untuk mengakses teks kitab tayamum secara legal beserta contoh hasil pencarian nyata.</p>
+      </div>
+
+      <div class="card">
+        <h3>1. Maktabah Syamilah (shamela.ws)</h3>
+        <p>Basis data kitab turats Islam terlengkap yang mendukung pencarian lintas ribuan kitab fikih, tafsir, dan hadis secara bersamaan.</p>
+        <div class="meta-box">
+          <strong>Contoh Pencarian yang Dilakukan:</strong>
+          <ul style="margin-left:1.25rem; margin-top:0.4rem;">
+            <li>Kata kunci Arab: <code>التيمم شروط أركان</code> (di kolom pencarian global).</li>
+            <li>Filter kategori: <em>Al-Fiqh asy-Syafi'i</em> dan <em>Kutub al-Mutun</em>.</li>
+            <li>Hasil yang ditemukan: Langsung merujuk ke <em>Al-Majmu' Syarh al-Muhadzdzab</em> (Imam an-Nawawi) bab <em>Kitab at-Tayammum</em> dan <em>Al-Mughni</em> (Ibnu Qudamah) yang memuat rincian syarat masuk waktu salat serta jumlah tepukan.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>2. Internet Archive (archive.org)</h3>
+        <p>Perpustakaan digital nirlaba yang menyediakan pindaian PDF kitab-kitab cetak edisi klasik (seperti cetakan Dar al-Fikr, Dar al-Ma'arif, dan Bulaq).</p>
+        <div class="meta-box">
+          <strong>Contoh Pencarian yang Dilakukan:</strong>
+          <ul style="margin-left:1.25rem; margin-top:0.4rem;">
+            <li>Kata kunci: <code>Fathul Bari Bab at Tayammum</code> atau <code>Nailul Authar tayammum</code>.</li>
+            <li>Hasil yang ditemukan: Dokumen PDF lengkap <em>Fathul Bari bi Syarh Shahih al-Bukhari</em> (Ibnu Hajar al-Asqalani) jilid 1 pada <em>Kitab at-Tayammum</em> yang dapat diunduh atau dibaca per halaman untuk memverifikasi nomor halaman edisi cetak.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>3. Khastara Perpusnas RI (khastara.perpusnas.go.id)</h3>
+        <p>Portal naskah kuno dan koleksi langka digital milik Perpustakaan Nasional Republik Indonesia untuk menelusuri khazanah fikih Nusantara.</p>
+        <div class="meta-box">
+          <strong>Contoh Pencarian yang Dilakukan:</strong>
+          <ul style="margin-left:1.25rem; margin-top:0.4rem;">
+            <li>Kata kunci: <code>Tayamum</code> atau <code>Safinatun Najah</code> atau <code>Fikih Thaharah</code>.</li>
+            <li>Hasil yang ditemukan: Salinan digital naskah klasik fikih Melayu/Jawa Pegon yang memuat penjelasan lokal mengenai tata cara tayamum dan benda-benda suci pengganti air.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>4. Sunnah.com</h3>
+        <p>Database hadis dwibahasa (Arab-Inggris) dengan sistem penomoran hadis internasional dan keterangan derajat hadis.</p>
+        <div class="meta-box">
+          <strong>Contoh Pencarian yang Dilakukan:</strong>
+          <ul style="margin-left:1.25rem; margin-top:0.4rem;">
+            <li>Kata kunci: <code>tayammum</code> atau <code>Ammar ibn Yasir</code>.</li>
+            <li>Hasil yang ditemukan: <strong>Sahih al-Bukhari no. 338</strong> (<em>Book of Tayammum</em>) tentang dialog sahabat Ammar bin Yasir r.a. bersama Nabi Muhammad SAW yang mengajarkan bahwa cukup menepukkan kedua telapak tangan sekali ke tanah lalu mengusap wajah dan kedua telapak tangan.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KOLEKSI KHUSUS -->
+    <section id="koleksi" class="section">
+      <div class="section-header">
+        <h2>Koleksi Khusus (Kitab Lama / Manuskrip)</h2>
+        <p>Panduan akses dan dokumentasi kunjungan koleksi khusus kitab fikih klasik / manuskrip di perpustakaan.</p>
+      </div>
+
+      <div class="card">
+        <h3>Informasi Lokasi &amp; Koleksi</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 30%;">Keterangan</th>
+                <th>Detail Kunjungan &amp; Koleksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Nama Perpustakaan</strong></td>
+                <td>[Isi nama perpustakaan yang dikunjungi, misal: Perpustakaan Utama UIN Syarif Hidayatullah Jakarta &mdash; Ruang Koleksi Khusus / Manuskrip]</td>
+              </tr>
+              <tr>
+                <td><strong>Tanggal Kunjungan</strong></td>
+                <td>[Isi tanggal kunjungan langsung]</td>
+              </tr>
+              <tr>
+                <td><strong>Nama Koleksi / Kitab Lama</strong></td>
+                <td>[Contoh: Kitab Kuning / Manuskrip Fikih <em>Safinatun Najah</em> atau <em>Fathul Qarib</em> cetakan lama]</td>
+              </tr>
+              <tr>
+                <td><strong>Nomor Panggil / Kode Koleksi</strong></td>
+                <td>[Isi nomor panggil dari katalog OPAC perpustakaan]</td>
+              </tr>
+              <tr>
+                <td><strong>Prosedur / Cara Mengakses</strong></td>
+                <td>
+                  1. Melakukan registrasi pengunjung dan menitipkan barang bawaan di loker.<br/>
+                  2. Menunjukkan Kartu Tanda Mahasiswa (KTM) / identitas kepada pustakawan jaga.<br/>
+                  3. Mengisi formulir pemesanan koleksi langka / manuskrip (baca di tempat, tidak dipinjam pulang).<br/>
+                  4. Menggunakan sarung tangan dan tidak menggunakan lampu kilat (<em>flash</em>) saat dokumentasi jika diizinkan.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Dokumentasi Foto Koleksi Khusus</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Ganti kotak di bawah ini dengan foto asli saat kunjungan ke perpustakaan menggunakan tag <code>&lt;img src="nama-foto.jpg" /&gt;</code>.</p>
+        <div class="photo-grid">
+          <div class="photo-slot">
+            <span class="icon">&#128247;</span>
+            <strong>Foto 1: Tampak Depan / Ruang Koleksi Khusus</strong><br/>
+            (Masukkan foto plang ruang atau rak koleksi khusus)
+          </div>
+          <div class="photo-slot">
+            <span class="icon">&#128214;</span>
+            <strong>Foto 2: Sampul Kitab Lama / Manuskrip</strong><br/>
+            (Masukkan foto sampul kitab yang membahas bab tayamum)
+          </div>
+          <div class="photo-slot">
+            <span class="icon">&#128196;</span>
+            <strong>Foto 3: Halaman Bab Tayamum</strong><br/>
+            (Masukkan foto isi halaman yang memuat bahasan tayamum)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. TIPS PENELUSURAN -->
+    <section id="tips" class="section">
+      <div class="section-header">
+        <h2>Tips Penelusuran Subject Guide</h2>
+        <p>Langkah praktis agar penelusuran rujukan tayamum berjalan cepat, akurat, dan bebas dari sumber tidak terverifikasi.</p>
+      </div>
+
+      <div class="card">
+        <ol class="steps">
+          <li>
+            <strong>Mulai dari Pemahaman Konsep Umum:</strong> Sebelum masuk ke kitab klasik berjilid-jilid, baca entri ringkas di <em>Al-Fiqh al-Islami wa Adillatuhu</em> (Wahbah az-Zuhaili) atau <em>Fiqh as-Sunnah</em> untuk memetakan sub-bahasan: pengertian, dasar hukum, syarat, rukun, tata cara, dan pembatal tayamum.
+          </li>
+          <li>
+            <strong>Gunakan Variasi Kata Kunci &amp; Aksara Arab:</strong> Di mesin pencari perpustakaan digital, coba variasi transliterasi seperti <code>tayamum</code>, <code>tayammum</code>, dan aksara Arab <code>التيمم</code> atau <code>باب التيمم</code> (Bab Tayamum) agar hasil tidak terlewat.
+          </li>
+          <li>
+            <strong>Verifikasi Hadis hingga Kitab Syarah:</strong> Jangan hanya mengutip terjemahan hadis dari situs umum. Selalu cek teks Arab, nomor hadis, dan penjelasan ulama di kitab syarah seperti <em>Fathul Bari</em> atau <em>Subulussalam</em>.
+          </li>
+          <li>
+            <strong>Pisahkan Pendapat Lintas Mazhab:</strong> Karena perbedaan tata cara tayamum (seperti batas usapan tangan hingga siku vs pergelangan) sangat dipengaruhi mazhab, selalu catat mazhab pengarang saat mengambil kutipan dari kitab fikih.
+          </li>
+          <li>
+            <strong>Gunakan Fitur Filter di Halaman Katalog:</strong> Manfaatkan kotak pencarian dan filter kategori pada tab <strong>Katalog Kitab</strong> di panduan ini untuk menyaring kitab berdasarkan fokus penelitian (Fikih Klasik, Perbandingan, Hadis &amp; Syarah, atau Kontemporer).
+          </li>
+          <li>
+            <strong>Catat Edisi dan Data Bibliografi Lengkap di Zotero:</strong> Simpan nama pengarang, pensyarah, penerbit, tahun terbit, dan halaman sejak pertama kali membaca kitab agar penyusunan catatan kaki dan daftar pustaka tidak bermasalah di akhir.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>Subject Guide: Tayamum dalam Perspektif Fikih Islam dan Hadis</strong> &bull; Disusun untuk Mata Kuliah Layanan Rujukan Islam</p>
+    <p>Terakhir diperbarui: 31 Desember 2026 &bull; Ilmu Perpustakaan, UIN Syarif Hidayatullah Jakarta</p>
+  </footer>
+
+  <script>
+    // Data 12 Kitab Fikih & Hadis (50-100 kata penjelasan per kitab)
+    const kitabData = [
+      {
+        no: 1,
+        judul: "Al-Majmu' Syarh al-Muhadzdzab",
+        pengarang: "Abu Ishaq asy-Syirazi (w. 476 H)",
+        pensyarah: "Imam Muhyiddin Abu Zakariya an-Nawawi (w. 676 H)",
+        edisi: "Cetakan Dar al-Fikr, Beirut (Jilid 2, Kitab at-Tayammum)",
+        kategori: "Fikih Klasik",
+        desc: "Kitab fikih monumental mazhab Syafi'i yang menguraikan hukum tayamum secara sangat mendalam dan sistematis. Imam an-Nawawi memaparkan pengertian tayamum, dalil Al-Qur'an dan hadis, syarat-syarat diperbolehkannya tayamum (seperti ketiadaan air dan uzur sakit), rukun, tata cara, serta perbedaan pendapat ulama mengenai hal-hal yang membatalkan tayamum. Sangat direkomendasikan bagi peneliti yang membutuhkan argumen klasik yang kuat dan terverifikasi."
+      },
+      {
+        no: 2,
+        judul: "Al-Mughni",
+        pengarang: "Muwaffaquddin Ibnu Qudamah al-Maqdisi (w. 620 H)",
+        pensyarah: "-",
+        edisi: "Tahqiq Dr. Abdullah bin Abdul Muhsin at-Turki & Dr. Abdul Fattah al-Hulw, Dar 'Alam al-Kutub, Riyadh (Jilid 1)",
+        kategori: "Fikih Perbandingan",
+        desc: "Rujukan utama mazhab Hanbali yang juga sangat kuat dalam perbandingan fikih (muqaran). Pada pembahasan tayamum, Ibnu Qudamah merinci hukum mencari air sebelum bertayamum, kriteria tanah atau debu yang sah digunakan, serta batasan usapan wajah dan tangan. Setiap masalah disertai dalil dan perbandingan pendapat lintas mazhab, sehingga memudahkan mahasiswa menyusun analisis komparatif dalam skripsi maupun makalah."
+      },
+      {
+        no: 3,
+        judul: "Bidayatul Mujtahid wa Nihayatul Muqtashid",
+        pengarang: "Ibnu Rusyd al-Hafid (w. 595 H)",
+        pensyarah: "-",
+        edisi: "Cetakan Dar al-Kutub al-'Ilmiyyah, Beirut (Jilid 1, Kitab at-Tayammum)",
+        kategori: "Fikih Perbandingan",
+        desc: "Kitab klasik paling ringkas dan tajam untuk memahami sebab terjadinya perbedaan pendapat (asbab al-ikhtilaf) di kalangan fukaha. Dalam bab tayamum, Ibnu Rusyd mengklasifikasikan pokok bahasan menjadi syarat sah, sifat debu, tata cara mengusap, jumlah tepukan, serta hukum menemukan air di tengah salat. Buku ini sangat membantu pemustaka yang ingin memetakan variasi dalil antar mazhab secara jernih."
+      },
+      {
+        no: 4,
+        judul: "Al-Fiqh al-Islami wa Adillatuhu",
+        pengarang: "Prof. Dr. Wahbah az-Zuhaili (w. 2015 M)",
+        pensyarah: "-",
+        edisi: "Cetakan Dar al-Fikr, Damaskus, Jilid 1 (Bab Thaharah)",
+        kategori: "Fikih Kontemporer",
+        desc: "Ensiklopedia fikih modern yang menyajikan pembahasan tayamum dengan bahasa akademis yang mudah dipahami. Wahbah az-Zuhaili menguraikan definisi bahasa dan istilah, hikmah syariat, sebab tayamum, syarat, rukun, sunnah, tata cara praktik, serta pembatal tayamum menurut empat mazhab (Hanafi, Maliki, Syafi'i, dan Hanbali). Cocok sebagai pintu masuk awal bagi mahasiswa sebelum menelusuri kitab-kitab turats klasik yang lebih tebal."
+      },
+      {
+        no: 5,
+        judul: "Fiqh as-Sunnah",
+        pengarang: "Sayyid Sabiq (w. 2000 M)",
+        pensyarah: "-",
+        edisi: "Cetakan Dar al-Kitab al-'Arabi, Beirut, Jilid 1",
+        kategori: "Fikih Kontemporer",
+        desc: "Kitab fikih populer yang langsung merujuk kepada dalil Al-Qur'an dan hadis tanpa terikat secara kaku pada satu mazhab tertentu. Pada bagian tayamum, Sayyid Sabiq memaparkan definisi, dasar hukum, jenis tanah yang boleh digunakan, tata cara tayamum sesuai sunnah Nabi SAW, serta hal-hal yang membatalkannya. Gaya penyajiannya yang ringkas dan praktis sangat membantu mahasiswa semester awal dalam menyusun paper dasar."
+      },
+      {
+        no: 6,
+        judul: "Fathul Qarib al-Mujib fi Syarh Alfazh at-Taqrib",
+        pengarang: "Abu Syuja' Ahmad bin al-Husain al-Isfahani (w. 593 H)",
+        pensyarah: "Muhammad bin Qasim al-Ghazi (w. 918 H)",
+        edisi: "Cetakan Dar al-Minhaj, Jeddah / Cetakan Toha Putra, Semarang",
+        kategori: "Fikih Klasik",
+        desc: "Syarah ringkas terhadap matan Taqrib yang sangat masyhur di pesantren Nusantara dan menjadi rujukan standar mazhab Syafi'i. Pembahasan tayamum disajikan padat mencakup lima syarat tayamum, empat fardu (niat, mengusap wajah, mengusap kedua tangan sampai siku, dan tertib), sunnah tayamum, serta tiga hal yang membatalkannya. Sangat berguna untuk membandingkan teks fikih klasik Nusantara dengan literatur modern."
+      },
+      {
+        no: 7,
+        judul: "Fathul Bari bi Syarh Shahih al-Bukhari",
+        pengarang: "Imam Muhammad bin Ismail al-Bukhari (w. 256 H)",
+        pensyarah: "Al-Hafizh Ibnu Hajar al-Asqalani (w. 852 H)",
+        edisi: "Cetakan Dar al-Ma'rifah, Beirut, Jilid 1 (Kitab at-Tayammum)",
+        kategori: "Hadis & Syarah",
+        desc: "Kitab syarah hadis terlengkap atas Shahih al-Bukhari yang menjadi rujukan utama dalam mengkaji hadis-hadis tayamum. Ibnu Hajar mengulas asbab al-wurud, kualitas sanad, makna kata-kata sulit, serta kesimpulan hukum fikih dari hadis-hadis sahih seperti kisah tayamum Ammar bin Yasir r.a. dan Aisyah r.a. Bagian ini sangat penting bagi peneliti yang memadukan pendekatan ilmu hadis dan fikih."
+      },
+      {
+        no: 8,
+        judul: "Al-Minhaj Syarh Shahih Muslim bin al-Hajjaj",
+        pengarang: "Imam Muslim bin al-Hajjaj an-Naisaburi (w. 261 H)",
+        pensyarah: "Imam Muhyiddin Abu Zakariya an-Nawawi (w. 676 H)",
+        edisi: "Cetakan Dar Ihya' at-Turats al-'Arabi, Beirut, Jilid 4 (Kitab al-Haidh / Bab at-Tayammum)",
+        kategori: "Hadis & Syarah",
+        desc: "Syarah otoritatif terhadap Shahih Muslim yang memaparkan konteks hadis tayamum dengan sistematis dan moderat. Imam an-Nawawi menjelaskan riwayat-riwayat terkait tayamum, keistimewaan umat Islam yang menjadikan bumi sebagai tempat sujud sekaligus alat bersuci, serta klarifikasi perbedaan lafal dalam riwayat. Kitab ini melengkapi Fathul Bari untuk melihat analisis fikih dari sisi riwayat Imam Muslim."
+      },
+      {
+        no: 9,
+        judul: "Subulussalam Syarh Bulughul Maram",
+        pengarang: "Al-Hafizh Ibnu Hajar al-Asqalani (w. 852 H)",
+        pensyarah: "Imam Muhammad bin Ismail al-Amir ash-Shan'ani (w. 1182 H)",
+        edisi: "Cetakan Dar al-Hadis, Kairo, Jilid 1 (Bab at-Tayammum)",
+        kategori: "Hadis & Syarah",
+        desc: "Syarah atas kumpulan hadis hukum Bulughul Maram yang sangat praktis untuk menelusuri dalil tayamum secara fokus. Ash-Shan'ani menguraikan satu per satu hadis tayamum—mulai dari tata cara satu tepukan hingga hukum orang yang tayamum lalu menemukan air setelah selesai salat—beserta status kesahihannya. Sangat ideal bagi pemustaka yang membutuhkan daftar hadis ahkam lengkap dalam satu bab ringkas."
+      },
+      {
+        no: 10,
+        judul: "Nailul Authar Syarh Muntaqa al-Akhbar",
+        pengarang: "Majduddin Ibnu Taimiyah al-Harrani (w. 652 H)",
+        pensyarah: "Imam Muhammad bin Ali asy-Syaukani (w. 1250 H)",
+        edisi: "Cetakan Dar al-Hadis, Kairo, Jilid 1 (Abwab at-Tayammum)",
+        kategori: "Hadis & Syarah",
+        desc: "Kitab syarah hadis hukum yang sangat kaya akan analisis dalil dan kritik pendapat mazhab. Dalam bab tayamum, asy-Syaukani menguji kekuatan dalil mengenai jumlah tepukan tangan, batas usapan siku atau pergelangan, serta syarat penggunaan debu suci. Kitab ini sangat membantu mahasiswa tingkat akhir yang ingin membangun argumentasi kritis dalam membandingkan hadis sahih dan praktik fikih."
+      },
+      {
+        no: 11,
+        judul: "Al-Muwaththa'",
+        pengarang: "Imam Malik bin Anas (w. 179 H)",
+        pensyarah: "Riwayat Yahya bin Yahya al-Laitsi",
+        edisi: "Tahqiq Muhammad Fu'ad 'Abdul Baqi, Dar Ihya' at-Turats al-'Arabi, Beirut (Kitab ath-Thaharah)",
+        kategori: "Hadis & Syarah",
+        desc: "Salah satu kitab hadis sekaligus fikih tertua dalam sejarah Islam yang merekam praktik keagamaan penduduk Madinah. Pada bab tayamum, Imam Malik mencantumkan riwayat sahabat dan tabi'in tentang kebolehan tayamum bagi musafir dan orang sakit, serta tata cara mengusap wajah dan tangan. Karya ini bernilai historis tinggi untuk menelusuri asal-usul penetapan hukum tayamum pada masa awal Islam."
+      },
+      {
+        no: 12,
+        judul: "Kifayatul Akhyar fi Halli Ghayatil Ikhtishar",
+        pengarang: "Taqiyuddin Abu Bakar al-Hishni ad-Dimasyqi (w. 829 H)",
+        pensyarah: "-",
+        edisi: "Cetakan Dar al-Khair, Damaskus / Dar al-Fikr, Beirut",
+        kategori: "Fikih Klasik",
+        desc: "Kitab syarah mazhab Syafi'i yang mengulas matan Abu Syuja' dengan tambahan dalil-dalil hadis dan rincian masalah praktis. Dalam pembahasan tayamum, penulis menjelaskan syarat masuk waktu salat, kewajiban mencari air sesuai jarak tertentu, tata cara tayamum untuk orang yang memakai perban (jabirah), serta rincian pembatal tayamum termasuk murtad dan menduga adanya air. Sangat membantu untuk menjawab kasus-kasus fikih terapan."
+      }
+    ];
+
+    // Navigation Logic
+    const navButtons = document.querySelectorAll('.nav-btn');
+    const sections = document.querySelectorAll('.section');
+
+    navButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-target');
+        navButtons.forEach(b => b.classList.remove('active'));
+        sections.forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(targetId).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // Render & Filter Kitab
+    const kitabGrid = document.getElementById('kitabGrid');
+    const searchInput = document.getElementById('searchInput');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const resultCount = document.getElementById('resultCount');
+
+    function renderKitab() {
+      const query = searchInput.value.trim().toLowerCase();
+      const cat = categoryFilter.value;
+
+      const filtered = kitabData.filter(k => {
+        const matchCat = cat === 'all' || k.kategori === cat;
+        const haystack = `${k.judul} ${k.pengarang} ${k.pensyarah} ${k.edisi} ${k.kategori} ${k.desc}`.toLowerCase();
+        const matchQuery = !query || haystack.includes(query);
+        return matchCat && matchQuery;
+      });
+
+      resultCount.textContent = `Menampilkan ${filtered.length} dari ${kitabData.length} kitab`;
+
+      if (filtered.length === 0) {
+        kitabGrid.innerHTML = `<div class="card" style="grid-column: 1 / -1; text-align: center; color: var(--text-muted);">
+          Tidak ada kitab yang cocok dengan kata kunci <strong>"${query}"</strong>. Coba kata kunci lain seperti <em>syarah</em>, <em>bukhari</em>, atau <em>tayamum</em>.
+        </div>`;
+        return;
+      }
+
+      kitabGrid.innerHTML = filtered.map(k => `
+        <article class="kitab-card">
+          <div class="kitab-num">Kitab #${k.no} &bull; ${k.kategori}</div>
+          <div class="kitab-title">${k.judul}</div>
+          <div class="kitab-meta">
+            <div><strong>Pengarang:</strong> ${k.pengarang}</div>
+            <div><strong>Pensyarah:</strong> ${k.pensyarah}</div>
+            <div><strong>Edisi yang dilihat:</strong> ${k.edisi}</div>
+          </div>
+          <p class="kitab-desc">${k.desc}</p>
+        </article>
+      `).join('');
+    }
+
+    searchInput.addEventListener('input', renderKitab);
+    categoryFilter.addEventListener('change', renderKitab);
+
+    // Initial render
+    renderKitab();
+  </script>
+</body>
+</html>
